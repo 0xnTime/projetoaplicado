@@ -109,9 +109,7 @@ export async function purchaseRoutes(app: FastifyInstance) {
       if (!user.ativo) throw new HttpError(422, "Usuário inativo");
 
       const amountPaidCents = Math.round(body.amountPaid * 100);
-      if (amountPaidCents > 0 && amountPaidCents > Math.round(Number(user.saldo) * 100)) {
-        throw new HttpError(422, "O valor pago não pode passar do saldo atual da carteira");
-      }
+
       const amountPaid = amountPaidCents / 100;
 
       const products = await tx<LockedProduct[]>`

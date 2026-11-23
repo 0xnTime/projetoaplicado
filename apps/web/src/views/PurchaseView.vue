@@ -56,9 +56,6 @@ const balanceAfter = computed(() => (balanceCents.value - amountPaidCents.value)
 const amountPaidError = computed(() => {
   if (!/\d/.test(amountPaid.value)) return "Informe quanto você vai pagar";
   if (amountPaidCents.value < 0) return "O valor não pode ser negativo";
-  if (amountPaidCents.value > 0 && amountPaidCents.value > balanceCents.value) {
-    return "O valor não pode passar do seu saldo atual";
-  }
   return null;
 });
 
